@@ -1,0 +1,16 @@
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# IDE 配置文件
+.vscode/
+.idea/
+
+# 如果未来引入了 npm 构建流程
+node_modules/
+package-lock.json
+yarn.lock
+
+# 打包后的压缩包 
+*.zip
+*.crx

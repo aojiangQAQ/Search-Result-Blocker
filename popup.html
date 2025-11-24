@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>屏蔽设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h2>🚫 屏蔽助手</h2>
+  </header>
+  
+  <main>
+    <div class="toggle-item">
+      <div class="label-group">
+        <label for="chkEnabled">启用屏蔽功能</label>
+        <small>总开关，关闭后所有结果可见</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="chkEnabled">
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <div class="toggle-item">
+      <div class="label-group">
+        <label for="chkEditMode">显示编辑按钮</label>
+        <small>在搜索结果旁显示屏蔽选项</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="chkEditMode">
+        <span class="slider round"></span>
+      </label>
+    </div>
+  </main>
+
+  <footer>
+    <button id="btnOptions">⚙️ 管理黑名单</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

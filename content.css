@@ -1,0 +1,41 @@
+/* 编辑模式下的控制栏容器 */
+.srb-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #5f6368;
+  background: #f8f9fa;
+  padding: 4px 10px;
+  border: 1px solid #dadce0;
+  border-radius: 16px;
+  width: fit-content;
+  z-index: 999;
+}
+
+/* 为了防止被宿主页面全局样式污染，适当提高权重 */
+.srb-controls label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-weight: normal;
+  color: #333;
+}
+
+.srb-controls input[type="checkbox"] {
+  margin: 0 4px 0 0;
+  cursor: pointer;
+  width: 13px;
+  height: 13px;
+  accent-color: #d93025; /* 红色强调 */
+}
+
+/* 被屏蔽条目的视觉样式（仅在编辑模式下显示） */
+[data-sr-blocker-hidden="1"] {
+  opacity: 0.6 !important;
+  background-color: #fce8e6 !important; /* 浅红背景 */
+  border-left: 4px solid #d93025 !important;
+  padding-left: 10px !important;
+}

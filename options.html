@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>黑名单管理</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ 搜索结果屏蔽管理</h1>
+    
+    <div class="card">
+      <div class="card-header">
+        <h2>域名屏蔽 (Domain)</h2>
+        <span class="badge" id="domainCount">0</span>
+      </div>
+      <div class="input-group">
+        <input type="text" id="inputDomain" placeholder="输入域名 (如: example.com)">
+        <button id="btnAddDomain" class="btn-primary">添加</button>
+      </div>
+      <ul id="listDomains" class="list-group"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>链接屏蔽 (URL)</h2>
+        <span class="badge" id="urlCount">0</span>
+      </div>
+      <div class="input-group">
+        <input type="text" id="inputUrl" placeholder="输入完整链接">
+        <button id="btnAddUrl" class="btn-primary">添加</button>
+      </div>
+      <ul id="listUrls" class="list-group"></ul>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

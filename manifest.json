@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Search Result Blocker",
+  "version": "1.0.0",
+  "description": "屏蔽搜索引擎结果中的特定域名或URL。支持百度、Google、Bing等主流引擎。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.baidu.com/*",
+    "*://*.bing.com/*",
+    "*://*.google.com/*",
+    "*://*.google.com.hk/*",
+    "*://duckduckgo.com/*",
+    "*://*.so.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "屏蔽设置"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.baidu.com/*",
+        "*://*.bing.com/*",
+        "*://*.google.com/*",
+        "*://*.google.com.hk/*",
+        "*://duckduckgo.com/*",
+        "*://*.so.com/*"
+      ],
+      "css": ["content.css"], 
+      "js": ["contentScript.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
