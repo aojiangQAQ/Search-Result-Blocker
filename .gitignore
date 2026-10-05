@@ -6,7 +6,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# 如果未来引入了 npm 构建流程
+# 依赖目录
 node_modules/
 package-lock.json
 yarn.lock
@@ -14,3 +14,10 @@ yarn.lock
 # 打包后的压缩包 
 *.zip
 *.crx
+
+# 本地环境、诊断和工具设置
+.env
+.env.*
+*.log
+*.bak
+*.tmp

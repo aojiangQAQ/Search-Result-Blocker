@@ -13,7 +13,7 @@ function getRootDomain(hostname) {
 function normalizeUrl(urlStr) {
   try {
     const u = new URL(urlStr);
-    // 如果输入没带协议，URL 构造函数会报错，这里假设用户输入标准 url
+    // 优先解析带协议的完整链接。
     return (u.origin + u.pathname).replace(/\/$/, "");
   } catch (e) {
     // 尝试自动补全协议再试
@@ -125,13 +125,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 将 URL 转为域名屏蔽
   async function convertToDomain(urlStr) {
     try {
-      // 为了解析，如果存储的是 origin+pathname，可以直接给 URL 构造
-      // 因为 normalizeUrl 保证了它是一个合法的 url start
+      // 已保存的规范化链接可直接解析域名。
       const u = new URL(urlStr); 
       const root = getRootDomain(u.hostname);
       if (confirm(`确认提取域名 "${root}" 并加入屏蔽列表吗？`)) {
         await addItem('domain', root);
-        // 可选：是否同时删除原 URL？需求说“可保留”，这里保留不删。
+        // 新增域名规则后保留原 URL 规则。
       }
     } catch (e) {
       alert('无法从该记录解析出域名');

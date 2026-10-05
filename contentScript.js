@@ -1,15 +1,9 @@
 /**
  * Search Result Blocker
- * 
- * 核心功能：
- * 1. 识别搜索引擎并提取真实 URL（处理重定向/跳转链接）。
- * 2. 监听 DOM 变化（MutationObserver）和 URL 变化（History API）。
- * 3. 根据配置隐藏结果或注入控制面板。
+ * 搜索结果匹配、隐藏及编辑控件。
  */
 
-// ==========================================
-// 1. 搜索引擎适配配置 (Engine Adapters)
-// ==========================================
+// 搜索引擎适配配置
 const ENGINES = {
   google: {
     match: (url) => url.hostname.includes('google.com'),
@@ -43,9 +37,7 @@ const ENGINES = {
     useMutationObserver: false, 
     delayScans: [0, 300, 800, 1500, 2500], 
     /**
-     * 关键逻辑：提取真实 URL
-     * 百度结果通常加密为 baidu.com/link?url=...
-     * 但容器上的 'mu' 属性通常包含未加密的直连 URL。
+     * 优先读取容器的 mu 直连地址，缺失时使用跳转链接。
      */
     getUrl: (container, link) => {
       const mu = container.getAttribute('mu');
@@ -71,9 +63,7 @@ const ENGINES = {
   }
 };
 
-// ==========================================
-// 2. 全局状态 (State Management)
-// ==========================================
+// 运行状态
 let currentConfig = {
   enabled: true,
   editMode: false,
@@ -128,9 +118,7 @@ function getRootDomain(hostname) {
   return parts.slice(-2).join('.');
 }
 
-// ==========================================
-// 3. 核心处理逻辑 (Core Logic)
-// ==========================================
+// 搜索结果处理
 
 // 检查 URL 是否在黑名单中
 function checkBlocked(realUrl) {
@@ -322,9 +310,7 @@ function scanAndProcessResults() {
   }
 }
 
-// ==========================================
-// 4. 初始化与事件 (Init & Listeners)
-// ==========================================
+// 初始化与事件监听
 
 async function reloadConfig() {
   const data = await chrome.storage.sync.get({
@@ -402,7 +388,7 @@ async function init() {
   });
 }
 
-// --- History API 劫持 (处理 SPA 页面跳转) ---
+// 监听 History API 导航，重新扫描动态搜索页面。
 (function(history){
     const pushState = history.pushState;
     history.pushState = function(state) {

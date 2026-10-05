@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "Search Result Blocker",
   "version": "1.0.0",
+  "author": "aojiangQAQ（鳌江）",
   "description": "屏蔽搜索引擎结果中的特定域名或URL。支持百度、Google、Bing等主流引擎。",
   "permissions": [
     "storage"
