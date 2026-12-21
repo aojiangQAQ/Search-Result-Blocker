@@ -62,6 +62,6 @@ git clone https://github.com/aojiangQAQ/Search-Result-Blocker.git
 
 ## 作者与许可证
 
-由 aojiangQAQ（鳌江）维护，采用 [MIT License](LICENSE)。
+由 aojiangQAQ（鳌江）维护，采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。
 
 反馈问题或适配建议：<https://github.com/aojiangQAQ/Search-Result-Blocker/issues>。
